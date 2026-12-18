@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M2 13 14 3' stroke='%23ffc56e' stroke-width='2'/></svg>" />
+    <title>Air Harp</title>
+    <style>
+      * { box-sizing: border-box; }
+      [hidden] { display: none !important; }
+      body { margin: 0; height: 100dvh; overflow: hidden; background: #07080c; color: #f3f1ec; font: 17px/1.5 system-ui, sans-serif; }
+      #stage { position: fixed; inset: 0; width: 100%; height: 100%; }
+      #camera { position: fixed; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+      #intro { position: fixed; inset: 0; display: grid; place-content: center; justify-items: start; gap: 20px; padding: 24px; background: rgb(7 8 12 / 0.8); }
+      h1 { margin: 0; font-size: clamp(44px, 9vw, 88px); line-height: 1; font-weight: 300; letter-spacing: -0.03em; }
+      p, ol { margin: 0; max-width: 46ch; }
+      ol { padding-left: 1.3em; }
+      #status { color: #ffc56e; min-height: 1.5em; }
+      button { font: inherit; color: inherit; cursor: pointer; border: 1px solid rgb(255 255 255 / 0.25); border-radius: 8px; padding: 8px 16px; background: rgb(7 8 12 / 0.6); }
+      button:hover { border-color: #fff; }
+      button:focus-visible { outline: 2px solid #ffc56e; outline-offset: 2px; }
+      button[aria-pressed="true"] { background: #ffc56e; color: #17110a; border-color: transparent; }
+      button:disabled { opacity: 0.5; cursor: wait; }
+      #start { background: #ffc56e; color: #17110a; border-color: transparent; font-weight: 600; padding: 12px 24px; }
+      #controls { position: fixed; right: 20px; bottom: 20px; display: flex; gap: 8px; }
+      #help { position: fixed; left: 20px; right: 330px; bottom: 26px; text-shadow: 0 1px 6px #000; }
+    </style>
+  </head>
+  <body>
+    <canvas id="stage"></canvas>
+    <video id="camera" playsinline muted></video>
+    <p id="help" hidden>Pinch with both hands, pull them apart, then let go.</p>
+    <div id="controls" hidden>
+      <button id="ball" aria-pressed="false">Ball (B)</button>
+      <button id="undo">Undo (Z)</button>
+      <button id="clear">Clear (C)</button>
+    </div>
+    <main id="intro">
+      <h1>Air Harp</h1>
+      <ol>
+        <li>Pinch thumb and index finger on both hands.</li>
+        <li>Pull your hands apart to stretch a string. Longer is lower.</li>
+        <li>Let go, then flick an index finger across it.</li>
+      </ol>
+      <button id="start">Turn on camera</button>
+      <p>Video stays on this computer.</p>
+      <p id="status" role="status"></p>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
