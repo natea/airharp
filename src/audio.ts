@@ -9,6 +9,9 @@ export class HarpAudio {
   private ringing = new Map<number, GainNode>();
 
   constructor() {
+    // iPhones mute web audio in silent mode unless the page says it is playing media.
+    const { audioSession } = navigator as Navigator & { audioSession?: { type: string } };
+    if (audioSession) audioSession.type = "playback";
     const { ctx } = this;
     for (const midi of SCALE) {
       const samples = renderPluck(midiToHz(midi), ctx.sampleRate);

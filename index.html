@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M2 13 14 3' stroke='%23ffc56e' stroke-width='2'/></svg>" />
     <title>Air Harp</title>
     <style>
@@ -24,16 +24,21 @@
       #start { background: #ffc56e; color: #17110a; border-color: transparent; font-weight: 600; padding: 12px 24px; }
       #controls { position: fixed; right: 20px; bottom: 20px; display: flex; gap: 8px; }
       #help { position: fixed; left: 20px; right: 330px; bottom: 26px; text-shadow: 0 1px 6px #000; }
+      @media (pointer: coarse) { .key { display: none; } button { min-height: 44px; } }
+      @media (max-width: 640px) {
+        #controls { left: 20px; justify-content: center; bottom: calc(20px + env(safe-area-inset-bottom)); }
+        #help { right: 20px; bottom: calc(80px + env(safe-area-inset-bottom)); text-align: center; }
+      }
     </style>
   </head>
   <body>
     <canvas id="stage"></canvas>
     <video id="camera" playsinline muted></video>
-    <p id="help" hidden>Pinch with both hands, pull them apart, then let go.</p>
+    <p id="help" role="status" hidden>Getting ready. The first time can take a moment…</p>
     <div id="controls" hidden>
-      <button id="ball" aria-pressed="false">Ball (B)</button>
-      <button id="undo">Undo (Z)</button>
-      <button id="clear">Clear (C)</button>
+      <button id="ball" aria-pressed="false">Ball<span class="key"> (B)</span></button>
+      <button id="undo">Undo<span class="key"> (Z)</span></button>
+      <button id="clear">Clear<span class="key"> (C)</span></button>
     </div>
     <main id="intro">
       <h1>Air Harp</h1>
@@ -43,7 +48,7 @@
         <li>Let go, then flick an index finger across it.</li>
       </ol>
       <button id="start">Turn on camera</button>
-      <p>Video stays on this computer.</p>
+      <p>Video stays on this device.</p>
       <p id="status" role="status"></p>
     </main>
     <script type="module" src="/src/main.ts"></script>

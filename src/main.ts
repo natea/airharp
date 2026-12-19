@@ -68,11 +68,12 @@ async function start() {
     await audio.resume();
     const [stream, worker] = await Promise.all([
       navigator.mediaDevices.getUserMedia({
-        video: { width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 60 } },
+        video: { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 60 } },
       }),
       loadTracker(({ hands, time }) => {
         busy = false;
-        stats.frames++;
+        // The first frame is slow: the browser compiles the tracker's GPU code for it.
+        if (stats.frames++ === 0) help.textContent = "Pinch with both hands, pull them apart, then let go.";
         stats.trackingMs += (performance.now() - time - stats.trackingMs) * 0.1;
         // Play here rather than on the next paint, to save up to a frame of delay.
         harp.update(hands, time).forEach(sound);

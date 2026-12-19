@@ -22,6 +22,9 @@ async function load(delegate: "GPU" | "CPU") {
   const vision = await FilesetResolver.forVisionTasks(`${base}wasm`, true);
   return HandLandmarker.createFromOptions(vision, {
     baseOptions: { modelAssetPath: `${base}models/hand_landmarker.task`, delegate },
+    // Without this, MediaPipe guesses from the browser's name whether OffscreenCanvas works. It guesses
+    // wrong for Chrome on iPhone and reaches for `document`, which workers do not have.
+    canvas: new OffscreenCanvas(1, 1),
     runningMode: "VIDEO",
     numHands: 2,
     minTrackingConfidence: 0.4,
